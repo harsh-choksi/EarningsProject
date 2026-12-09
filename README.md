@@ -47,3 +47,8 @@ The main goal is to measure whether public earnings information contains predict
 - Other models perform similarly or slightly worse.
 - Overall, the predictive signal from earnings announcements appears limited.
 - The results provide an honest assessment of what can be extracted from public data alone.
+
+## Post-earnings session experiment
+
+See the [experiment README](experiments/earnings_timing/README.md) for the
+session-aligned, SPY-relative study and reproduction instructions.
