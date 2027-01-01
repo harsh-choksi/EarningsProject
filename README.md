@@ -1,53 +1,20 @@
 # Event-Based Earnings Prediction Pipeline
 
-This repository contains a reproducible pipeline for collecting market data, storing it in a structured database, generating event windows around earnings announcements, and evaluating machine learning models that attempt to predict short term price reactions.
+Can public earnings data help predict the direction of a stock’s immediate price reaction? Our team tested that question with a reproducible pipeline and a time-based split.
 
----
+## My contribution
 
-## Team project and my contribution
+I wrote Python scripts using yfinance to retrieve daily stock prices and earnings dates. I built event windows spanning three trading days before and after each announcement, helped define the prediction target and checked repeated runs for consistency.
 
-This was a team project. I wrote Python scripts using yfinance to retrieve daily stock prices and earnings dates, constructed event windows spanning three trading days before and after each announcement, helped define the prediction target, and checked repeated runs for consistency. The database schema, feature engineering, and model evaluation were team contributions; the results below describe the project rather than individual performance.
+The database schema, feature engineering and model evaluation were team contributions. The results below describe the team project.
 
-## Overview
+## Results and limits
 
-Analysts often merge market data manually, which can create inconsistencies and make it difficult to reproduce results. This project provides a clear workflow that:
+Logistic regression improved slightly on the majority-class baseline. The other models performed similarly or slightly worse. The results suggest limited predictive signal from public earnings information alone.
 
-- Downloads market and earnings data
-- Stores it in SQLite with a relational schema
-- Builds event windows around earnings announcements
-- Creates engineered features
-- Trains and evaluates classification models using realistic time based splits
+## Team workflow
 
-The main goal is to measure whether public earnings information contains predictable signals about short term price reactions.
-
----
-
-## Pipeline Steps
-
-1. **Download daily OHLCV price data.**  
-2. **Download earnings announcement data** including actual EPS, estimated EPS, and earnings surprises.  
-3. **Load both datasets into a SQLite database** with a relational structure.  
-4. **Construct event windows** for each earnings announcement using a `[-3, +3]` trading day range.  
-5. **Generate features** including momentum, volatility, volume patterns, technical indicators, and earnings history.  
-6. **Train classification models** to predict the direction of the immediate post earnings price reaction.  
-7. **Evaluate models** using a time based split to avoid look ahead bias and data leakage.
-
----
-
-## Key Features
-
-- Automated data collection
-- Relational database storage (SQLite)
-- Event window construction around earnings dates
-- Feature engineering for financial signals
-- Multiple classification models tested
-- Realistic evaluation design with time based splits
-
----
-
-## Results Summary
-
-- Logistic Regression shows a small improvement over the majority class baseline.
-- Other models perform similarly or slightly worse.
-- Overall, the predictive signal from earnings announcements appears limited.
-- The results provide an honest assessment of what can be extracted from public data alone.
+1. **Collect market and earnings data.** Retrieve daily open, high, low, close and volume data along with actual and estimated earnings per share and earnings surprises.
+2. **Align events.** Store both datasets in SQLite and construct a window from three trading days before each announcement to three trading days after it.
+3. **Build features.** Use momentum, volatility, volume patterns, technical indicators and earnings history.
+4. **Evaluate classifiers.** Split observations by time to reduce look-ahead bias and compare predictions against the majority-class baseline.
