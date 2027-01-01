@@ -1,6 +1,6 @@
 # Event-Based Earnings Prediction Pipeline
 
-Can public earnings data help predict the direction of a stock’s immediate price reaction? Our team tested that question with a reproducible pipeline and a time-based split.
+Our team tested whether public earnings data could distinguish positive from nonpositive stock returns over the event trading day and the following trading day. We evaluated the models using a chronological split.
 
 ## My contribution
 
@@ -10,7 +10,7 @@ The database schema, feature engineering and model evaluation were team contribu
 
 ## Results and limits
 
-Logistic regression improved slightly on the majority-class baseline. The other models performed similarly or slightly worse. The results suggest limited predictive signal from public earnings information alone.
+Logistic regression slightly outperformed the majority-class baseline. The other models performed similarly or slightly worse. The results suggest limited predictive signal from public earnings information alone. The models use reported earnings surprises, so the analysis does not represent a pre-announcement forecast.
 
 ## Team workflow
 
