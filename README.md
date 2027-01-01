@@ -4,6 +4,10 @@ This repository contains a reproducible pipeline for collecting market data, sto
 
 ---
 
+## Team project and my contribution
+
+This was a team project. I wrote Python scripts using yfinance to retrieve daily stock prices and earnings dates, constructed event windows spanning three trading days before and after each announcement, helped define the prediction target, and checked repeated runs for consistency. The database schema, feature engineering, and model evaluation were team contributions; the results below describe the project rather than individual performance.
+
 ## Overview
 
 Analysts often merge market data manually, which can create inconsistencies and make it difficult to reproduce results. This project provides a clear workflow that:
